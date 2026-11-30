@@ -1,102 +1,257 @@
-[clean_superstore.csv](https://github.com/user-attachments/files/18270061/clean_superstore.csv)
-[Superstore.csv](https://github.com/user-attachments/files/18270060/Superstore.csv)
-# Project 1: Finding_valuable_customers
-With growing demands and cut-throat competitions in the market, a Superstore Giant would like to design a customer loyalty program that strengthens its relationship with its' customers and incentivizes repeat purchases. The objective of the loyalty program is to increase customer retention and drive incremental sales by targeting customers with personalized promotional offers. The company's marketing manager has proposed to implement a tier-based marketing campaign where customers are offered cash rewards as incentives towards their first purchase following enrollment into the loyalty program. The proposed cash reward offers are as follows:
+# Superstore Customer Segmentation & Profit Prediction
 
-Get $200 on first purchase
+## Project Overview
 
-Get $100 on first purchase
+This project analyzes customer purchasing behavior for a retail superstore to support the development of a targeted customer loyalty program. Using transaction history, I performed **Recency, Frequency, and Monetary (RFM) analysis** to segment customers according to purchasing behavior and customer value.
 
-Get $25 on first purchase
+The analysis categorized customers into three value segments—**Champions, Loyalists, and At Risk**—and assigned personalized cash reward recommendations of $200, $100, and $25, respectively. In addition, predictive analytics was incorporated to estimate customers' expected profitability over the next year, helping the marketing team prioritize customer retention and loyalty initiatives.
 
-The Superstore Giant is seeking our knowledge in identifying which customers should get what offer as this requires understanding the customers' buying behaviors. I have been provided access to the customer transaction database contained in the Superstore.csv file and asked to provide valuable insights into customer behavior by grouping customers into different segments based on their buying behavior and loyalty to the business.
+The goal was to transform transactional data into actionable customer insights that support targeted marketing, customer retention, and data-driven business decisions.
 
-In other to solve this problem, I have performed a value-based customer segmentation analysis (also known as RFM Segmentation) using customers' transaction histories to group the customer base into different value segments. The final output of my analysis is a table containing customer Ids, customer value segment and the cash reward recommendation.
+---
 
-As part of my effort to support the marketing team in the personalization of promotional offers, I have also developed a predictive analytics model which takes into account  the total expected profit from a customer in the value ranking. The model provide to the marketing team  how much profit could be expected from each customer in the next one year of transactions
+## Business Problem
 
+The marketing team wanted to strengthen customer relationships, increase repeat purchases, and improve customer retention through a tiered loyalty program.
 
-### Dataset Overview
-Below provides the description of columns contained in the Superstore.csv dataset.
+The proposed campaign offered customers cash rewards toward their first purchase following enrollment:
 
-1. Order ID: Unique Order ID for each Customer.
+- **$200 reward**
+- **$100 reward**
+- **$25 reward**
 
-2. Order Date: Order Date of the product.
+However, offering the same incentives to every customer could result in inefficient marketing spending. The business needed to identify customers based on their purchasing behavior, loyalty, and value to determine which customers should receive each reward.
 
-3. Ship Date: Shipping Date of the Product.
+---
 
-4. Ship Mode: Shipping Mode specified by the Customer.
+## Project Objectives
 
-5. Customer ID: Unique ID to identify each Customer.
+- Segment customers based on purchasing behavior and loyalty using RFM analysis.
+- Identify high-value, loyal, and potentially at-risk customers.
+- Develop a customer value ranking system.
+- Recommend personalized cash reward offers for each customer segment.
+- Analyze customer behavior across product categories, shipping methods, geographic regions, and customer types.
+- Incorporate predictive analytics to estimate expected customer profit over the next 12 months.
+- Provide actionable insights to support customer retention and marketing strategy.
 
-6. Customer Name: Name of the Customer.
+---
 
-7. Segment: The segment where the Customer belongs.
+## Dataset
 
-8. Country: Country of residence of the Customer.
+The analysis used the Superstore transaction dataset containing customer, order, product, sales, discount, and profit information.
 
-9. City: City of residence of the Customer.
+### Dataset Summary
 
-10. State: State of residence of the Customer.
+| Metric | Value |
+|---|---:|
+| Total transaction records | 9,993 |
+| Unique customers in original dataset | 794 |
+| Transactions in the two-year observation period | 5,910 |
+| Customers included in RFM analysis | 774 |
+| Dataset features | 22 |
 
-11. Postal Code: Postal Code of every Customer.
+### Key Variables
 
-12. Region: Region where the Customer belongs.
+- Customer ID
+- Order Date
+- Segment
+- Region
+- Category
+- Sub-Category
+- Sales
+- Quantity
+- Discount
+- Profit
+- Ship Mode
 
-13. Product ID: Unique ID of the Product.
+---
 
-14. Category: Category of the product ordered.
+## Methodology
 
-15. Sub-Category: Sub-Category of the product ordered.
+### 1. Data Preparation
 
-16. Product Name: Name of the Product.
+- Imported and inspected the transaction dataset using Pandas.
+- Converted order and shipping dates into datetime format.
+- Selected a two-year observation window based on the most recent transaction date.
+- Filtered the dataset to focus on recent customer purchasing behavior.
+- Selected customer IDs, order dates, and sales values for RFM analysis.
 
-17. Sales: Sales of the Product.
+### 2. RFM Feature Engineering
 
-18. Quantity: Quantity of the Product.
+Customer purchasing behavior was measured using three variables:
 
-19. Discount: Discount provided.
+**Recency (R):** Number of days since a customer's most recent purchase. Customers with more recent purchases received higher scores.
 
-20. Profit: Profit/Loss incurred.
+**Frequency (F):** Number of unique purchase dates associated with each customer.
 
-# Project 2: Fitness Tracker Dataset                                      
-[gym_members_exercise_tracking_synthetic_data.csv](https://github.com/user-attachments/files/18270463/gym_members_exercise_tracking_synthetic_data.csv)
+**Monetary Value (M):** Total sales generated by each customer during the observation period.
 
+### 3. RFM Scoring
 
-## About Dataset
-The Fitness Tracker Dataset contains detailed information about individuals' fitness metrics, exercise routines, and health parameters. This dataset is designed to provide insights into fitness trends, workout habits, and overall health patterns. It is ideal for exploratory data analysis (EDA), machine learning applications, and health analytics. The dataset can help identify relationships between physical activity, body metrics, and health outcomes.
-Features:
-Age: Age of the individual in years.
-Gender:Gender of the individual (e.g., Male, Female).
-Weight (kg): Weight of the individual in kilograms.
-Height (m): Height of the individual in meters.
-Max_BPM:Maximum heartbeats per minute recorded during exercise.
-Avg_BPM: Average heartbeats per minute during a workout session.
-Resting_BPM:Resting heartbeats per minute.
-Session_Duration (hours):Duration of the workout session in hours.
-Calories_Burned:Total calories burned during a workout session.
-Workout_Type:Type of workout performed (e.g., Cardio, Strength, Yoga).
-Fat_Percentage:Percentage of body fat.
-Water_Intake (liters):Water intake in liters during or after the workout.
-Workout_Frequency (days/week): Number of days per week the individual exercises.
-Experience_Level:Level of fitness experience (e.g., Beginner, Intermediate, Advanced).
-BMI:Body Mass Index, calculated as weight (kg) / height (m)^2.
+Customers were ranked into four scoring groups for each RFM variable using quantile-based scoring.
 
-### Usage:
-This dataset is suitable for:
+The scoring weights were:
 
-Analyzing the impact of fitness routines on health metrics.
-Exploring trends in heart rate, calorie burn, and workout habits.
-Correlating body metrics like BMI and fat percentage with exercise patterns.
-Building predictive models for fitness and health analytics.
-This is a synthetic dataset created for educational and analytical purposes and does not represent real-world data
-### What I did
-I analyzed the impact of fitness routines on health metrics by exploring how variables like workout frequency and session duration influence outcomes such as calories burned and BMI. Trends in heart rate variability, calorie burn, and workout habits were examined using visualizations like pair plots and heatmaps, which helped uncover patterns and outliers. I also investigated the correlation between body metrics, such as BMI and fat percentage, with exercise patterns to better understand their relationships. To build predictive analytics, I developed a Random Forest Regression model to estimate calories burned based on features like BMI, session duration, and workout frequency. The model’s performance was evaluated using Mean Absolute Error (MAE). It is important to note that this project used a synthetic dataset created for educational purposes, which does not represent real-world data but serves as a practical tool for demonstrating data analysis and machine learning techniques.
+| Metric | Weight |
+|---|---:|
+| Recency | 20% |
+| Frequency | 40% |
+| Monetary Value | 40% |
 
+The overall RFM score was calculated using a weighted combination of the three individual scores.
 
+Frequency and monetary value received greater weights because repeat purchasing behavior and customer spending were prioritized in the customer value assessment.
 
+### 4. Customer Segmentation
 
+Customers were grouped into three value segments based on their weighted RFM scores:
 
+| Segment | Description |
+|---|---|
+| Champions | Customers with the strongest overall purchasing behavior and customer value |
+| Loyalists | Customers demonstrating moderate customer value and purchasing activity |
+| At Risk | Customers with weaker or less recent purchasing behavior who may require retention-focused engagement |
 
+The final customer segmentation assigned a value segment to each customer.
 
+### 5. Loyalty Reward Recommendations
 
+Cash rewards were assigned according to customer value segment:
+
+| Customer Segment | Recommended Reward |
+|---|---:|
+| Champions | $200 |
+| Loyalists | $100 |
+| At Risk | $25 |
+
+The resulting output included customer IDs, customer value segments, RFM metrics, RFM scores, and recommended cash rewards.
+
+### 6. Customer Insights & Exploratory Analysis
+
+After segmentation, customer value classifications were incorporated into the transaction dataset to evaluate purchasing behavior across several business dimensions.
+
+Analyses included:
+
+- Product category sales and profitability
+- Product category purchasing patterns across customer value segments
+- Customer profitability by product category
+- Discount patterns across customer value segments
+- Shipping mode utilization and profitability
+- Customer segment purchasing behavior
+- Regional transaction and profitability patterns
+- Sales and profit comparisons across geographic regions
+
+### 7. Predictive Analytics
+
+Predictive analytics was incorporated to estimate the expected profit contribution of customers over the following 12 months.
+
+The projected profit estimates were intended to complement historical RFM rankings by helping the marketing team prioritize customers based on their expected future value.
+
+*The predictive model's specific algorithm, features, and evaluation metrics will be documented separately once verified from the model implementation.*
+
+---
+
+## Key Findings
+
+### Customer Value Segmentation
+
+The RFM analysis classified the customer base into three groups:
+
+- **At Risk:** 295 customers
+- **Champions:** 240 customers
+- **Loyalists:** 239 customers
+
+### Product Category Insights
+
+- Customers across value segments purchased products from all three major product categories.
+- Champions generated the highest total profit across the three product categories.
+- Loyalists generated the highest average profit per product within the Technology category.
+- Office Supplies represented a major area of customer purchasing activity.
+
+### Shipping Insights
+
+- Standard Class was the most frequently used shipping method across customer value segments.
+- Same Day shipping was the least frequently used shipping method.
+- Some Loyalists' transactions using Same Day shipping generated negative profits.
+- Loyalists showed the highest proportion of transactions with negative profits for Same Day shipping.
+
+### Customer Segment Insights
+
+- The Consumer customer segment generated the highest total sales and total profit.
+- Corporate customers had the highest average sales per transaction.
+- Consumer customers had the lowest average profit per transaction.
+- The Consumer segment had a higher proportion of At Risk customers compared with Loyalists and Champions.
+- Corporate customers had a larger proportion of customers within the Champions value segment.
+
+### Regional Insights
+
+- The West region had the highest transaction activity and was the most profitable region.
+- The Southern region had the lowest transaction activity.
+- The West and South generated substantial profit from Consumer customers.
+- The Central region generated the most profit from Corporate customers.
+- The East region showed strong profitability among Home Office customers.
+
+---
+
+## Tools & Technologies
+
+- **Python**
+- **Pandas** – data manipulation and feature engineering
+- **NumPy** – numerical calculations
+- **Matplotlib** – data visualization
+- **Seaborn** – exploratory data analysis and statistical visualization
+- **RFM Analysis** – customer value segmentation
+- **Predictive Analytics** – customer profit estimation
+
+---
+
+## Project Deliverables
+
+- Customer-level RFM analysis table
+- Customer value segment classifications
+- Customer loyalty reward recommendations
+- Exploratory analysis of customer purchasing behavior
+- Product, shipping, customer segment, and regional insights
+- Customer profit prediction component
+- Visualizations supporting customer segmentation and business insights
+
+---
+
+## Business Recommendations
+
+Based on the analysis, the superstore could:
+
+1. **Prioritize Champions:** Focus retention efforts and premium loyalty incentives on customers demonstrating strong purchasing behavior and profitability.
+2. **Engage Loyalists:** Encourage repeat purchases and strengthen customer relationships through personalized offers.
+3. **Re-engage At Risk Customers:** Use targeted promotions and customer engagement campaigns to encourage repeat purchasing.
+4. **Optimize Marketing Spending:** Align reward incentives with customer value instead of offering identical incentives to every customer.
+5. **Review Shipping Profitability:** Evaluate Same Day shipping costs and pricing, particularly for transactions associated with negative profit.
+6. **Tailor Regional Campaigns:** Develop marketing strategies that reflect differences in customer segments and profitability across regions.
+7. **Use Predictive Customer Value:** Incorporate expected future profit into customer prioritization to support more informed retention decisions.
+
+---
+
+## Conclusion
+
+This project demonstrates how transactional data can be transformed into actionable customer insights through RFM segmentation, exploratory data analysis, and predictive analytics.
+
+By classifying customers according to purchasing behavior and customer value, the analysis provides a framework for personalized loyalty rewards, targeted retention strategies, and more efficient marketing resource allocation.
+
+The project combines data preparation, feature engineering, customer segmentation, exploratory analysis, visualization, and predictive analytics to demonstrate a practical application of data analytics in retail business decision-making.
+
+---
+
+## Repository Contents
+
+- `Superstore.csv` – Original transaction dataset
+- `clean_superstore.csv` – Cleaned dataset used for analysis
+- `Finding_valuable_customers.ipynb` – Customer segmentation, RFM analysis, exploratory analysis, and customer insights notebook
+- `RFM_Final_Output.xlsx` – Customer-level RFM segments and cash reward recommendations
+
+---
+
+## Author
+
+**Adekunle Ajiboye**
+
+Data Analytics | Business Intelligence | Python | SQL | Machine Learning
